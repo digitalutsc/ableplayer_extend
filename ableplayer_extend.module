@@ -99,8 +99,10 @@ function ableplayer_extend_preprocess_field(&$variables) {
 
     // Make the setting available in the field template.
     if (isset($field_display['third_party_settings']['ableplayer_extend'])) {
-      $display_ableplayer_transcript_audio = $field_display['third_party_settings']['ableplayer_extend']['display_ableplayer_transcript_audio'];
-      $show_timestamp_audio = $field_display['third_party_settings']['ableplayer_extend']['show_timestamp_audio'];
+      // The script compares the values with "1": pass 1 or 0 whether the
+      // display stores '1', 1 or TRUE, or lacks the setting.
+      $display_ableplayer_transcript_audio = (int) !empty($field_display['third_party_settings']['ableplayer_extend']['display_ableplayer_transcript_audio']);
+      $show_timestamp_audio = (int) !empty($field_display['third_party_settings']['ableplayer_extend']['show_timestamp_audio']);
 
       $variables['#attached']['drupalSettings']['display_ableplayer_transcript'] = $display_ableplayer_transcript_audio;
       $variables['#attached']['drupalSettings']['show_timestamp'] = $show_timestamp_audio;
@@ -120,8 +122,10 @@ function ableplayer_extend_preprocess_field(&$variables) {
 
     // Make the setting available in the field template.
     if (isset($field_display['third_party_settings']['ableplayer_extend'])) {
-      $display_ableplayer_transcript_video = $field_display['third_party_settings']['ableplayer_extend']['display_ableplayer_transcript_video'];
-      $show_timestamp_video = $field_display['third_party_settings']['ableplayer_extend']['show_timestamp_video'];
+      // The script compares the values with "1": pass 1 or 0 whether the
+      // display stores '1', 1 or TRUE, or lacks the setting.
+      $display_ableplayer_transcript_video = (int) !empty($field_display['third_party_settings']['ableplayer_extend']['display_ableplayer_transcript_video']);
+      $show_timestamp_video = (int) !empty($field_display['third_party_settings']['ableplayer_extend']['show_timestamp_video']);
       $variables['#attached']['drupalSettings']['display_ableplayer_transcript'] = $display_ableplayer_transcript_video;
       $variables['#attached']['drupalSettings']['show_timestamp'] = $show_timestamp_video;
     }
