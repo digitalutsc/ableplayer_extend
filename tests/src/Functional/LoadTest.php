@@ -24,7 +24,7 @@ class LoadTest extends BrowserTestBase {
    *
    * @var array
    */
-  public static $modules = ['ableplayer_extend'];
+  protected static $modules = ['ableplayer_extend'];
 
   /**
    * A user with permission to administer site configuration.
