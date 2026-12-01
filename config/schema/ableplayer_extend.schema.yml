@@ -1,0 +1,16 @@
+field.formatter.third_party.ableplayer_extend:
+  type: mapping
+  label: 'Ableplayer Extend formatter settings'
+  mapping:
+    display_ableplayer_transcript_audio:
+      type: boolean
+      label: 'Display Transcript Container by Default (audio)'
+    show_timestamp_audio:
+      type: boolean
+      label: 'Display Cue Timestamp (audio)'
+    display_ableplayer_transcript_video:
+      type: boolean
+      label: 'Display Transcript Container by Default (video)'
+    show_timestamp_video:
+      type: boolean
+      label: 'Display Cue Timestamp (video)'
