@@ -317,7 +317,7 @@ class AbleplayerExtendKernelTest extends KernelTestBase {
   }
 
   /**
-   * Tests the speech fix added to Able Player's library, and the own one.
+   * Tests the fixes added to Able Player's library, and the own one.
    */
   public function testLibraries(): void {
     $discovery = $this->container->get('library.discovery');
@@ -330,6 +330,8 @@ class AbleplayerExtendKernelTest extends KernelTestBase {
     $this->assertContains($ableplayer_js, $files);
     // The fix wraps AblePlayer, so it must load after ableplayer.min.js.
     $this->assertGreaterThan(array_search($ableplayer_js, $files), array_search($path . '/js/ableplayer_speech_init.js', $files));
+    $this->assertContains($path . '/js/ableplayer_vtt_line_endings.js', $files);
+    $this->assertGreaterThan(array_search($ableplayer_js, $files), array_search($path . '/js/ableplayer_vtt_line_endings.js', $files));
 
     // Able Player's other libraries are unchanged.
     $vimeo = $discovery->getLibraryByName('ableplayer', 'ableplayer-vimeo');
