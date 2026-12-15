@@ -153,6 +153,7 @@ class AbleplayerExtendMediaTest extends BrowserTestBase {
   protected function assertPlayerAssets(): void {
     $html = $this->getSession()->getPage()->getContent();
     $this->assertMatchesRegularExpression('#ableplayer/js/ableplayer\.min\.js.*ableplayer_extend/js/ableplayer_speech_init\.js#s', $html);
+    $this->assertMatchesRegularExpression('#ableplayer/js/ableplayer\.min\.js.*ableplayer_extend/js/ableplayer_vtt_line_endings\.js#s', $html);
     $this->assertStringContainsString('ableplayer_extend/js/ableplayer_transcript_placement.js', $html);
     $this->assertStringContainsString('ableplayer_extend/css/ableplayer_transcript.css', $html);
   }
